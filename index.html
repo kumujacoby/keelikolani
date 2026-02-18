@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Princess Ruth Keʻelikōlani - Interactive Moʻolelo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #fefefe;
+            --red: #dc143c;
+            --yellow: #ffd700;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Twinkling stars background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, white, transparent),
+                radial-gradient(2px 2px at 60px 70px, white, transparent),
+                radial-gradient(1px 1px at 50px 50px, white, transparent),
+                radial-gradient(1px 1px at 130px 80px, white, transparent),
+                radial-gradient(2px 2px at 90px 10px, white, transparent),
+                radial-gradient(1px 1px at 200px 150px, white, transparent),
+                radial-gradient(1px 1px at 170px 30px, white, transparent),
+                radial-gradient(2px 2px at 250px 90px, white, transparent),
+                radial-gradient(1px 1px at 40px 120px, white, transparent),
+                radial-gradient(1px 1px at 180px 140px, white, transparent),
+                radial-gradient(1px 1px at 110px 180px, white, transparent),
+                radial-gradient(2px 2px at 280px 20px, white, transparent),
+                radial-gradient(1px 1px at 150px 110px, white, transparent),
+                radial-gradient(1px 1px at 70px 190px, white, transparent),
+                radial-gradient(2px 2px at 230px 60px, white, transparent);
+            background-size: 300px 200px;
+            background-repeat: repeat;
+            animation: twinkle 8s ease-in-out infinite;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 30px 90px, var(--yellow), transparent),
+                radial-gradient(3px 3px at 140px 40px, var(--yellow), transparent),
+                radial-gradient(1px 1px at 220px 110px, var(--yellow), transparent),
+                radial-gradient(2px 2px at 80px 160px, var(--yellow), transparent),
+                radial-gradient(2px 2px at 270px 70px, var(--yellow), transparent),
+                radial-gradient(1px 1px at 190px 180px, var(--yellow), transparent),
+                radial-gradient(2px 2px at 100px 25px, var(--yellow), transparent);
+            background-size: 300px 200px;
+            background-repeat: repeat;
+            animation: twinkle 6s ease-in-out infinite reverse;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        .game-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .title-screen {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            font-family: 'Lexend', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            color: var(--red);
+            text-shadow: 
+                0 0 10px rgba(220, 20, 60, 0.3),
+                4px 4px 0 var(--yellow);
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .subtitle {
+            font-family: 'Lexend', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            color: var(--yellow);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .scene {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1), rgba(255, 215, 0, 0.05));
+            border: 3px solid var(--red);
+            padding: 40px;
+            margin: 20px 0;
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+
+        .scene::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, var(--red), var(--yellow), var(--red));
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0.15;
+        }
+
+        .scene-title {
+            font-family: 'Lexend', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .scene-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+
+        .choices {
+            display: grid;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .choice {
+            background: var(--black);
+            border: 2px solid var(--red);
+            color: var(--white);
+            padding: 20px 30px;
+            font-size: 1.1rem;
+            font-family: 'Lexend', sans-serif;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .choice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+            transition: left 0.4s ease;
+        }
+
+        .choice:hover {
+            border-color: var(--yellow);
+            transform: translateX(10px);
+            box-shadow: -5px 5px 0 var(--yellow);
+        }
+
+        .choice:hover::before {
+            left: 100%;
+        }
+
+        .choice-icon {
+            color: var(--red);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .choice:hover .choice-icon {
+            color: var(--yellow);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat {
+            background: rgba(220, 20, 60, 0.2);
+            border: 2px solid var(--red);
+            padding: 15px 30px;
+            text-align: center;
+            min-width: 150px;
+            flex: 1;
+        }
+
+        .stat-label {
+            font-family: 'Lexend', sans-serif;
+            font-weight: 600;
+            color: var(--yellow);
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stat-bar-container {
+            width: 100%;
+            height: 20px;
+            background: var(--black);
+            border: 2px solid var(--red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-bar {
+            height: 100%;
+            transition: width 0.5s ease, background 0.5s ease;
+            position: relative;
+        }
+
+        .stat-bar.mana {
+            background: linear-gradient(90deg, var(--red), var(--yellow));
+        }
+
+        .stat-bar.respect {
+            background: linear-gradient(90deg, var(--yellow), var(--white));
+        }
+
+        .stat-bar.danger {
+            background: linear-gradient(90deg, var(--red), var(--red));
+        }
+
+        .ending {
+            background: var(--black);
+            border: 4px solid var(--yellow);
+            padding: 50px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 
+                0 0 15px rgba(255, 215, 0, 0.2),
+                inset 0 0 20px rgba(255, 215, 0, 0.05);
+        }
+
+        .ending-title {
+            font-family: 'Lexend', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .ending-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            border: none;
+            color: var(--white);
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-family: 'Lexend', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            box-shadow: 0 5px 0 #8b0000;
+        }
+
+        .btn-primary:hover {
+            background: var(--yellow);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #b8860b;
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #8b0000;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .lava-indicator {
+            width: 100%;
+            height: 10px;
+            background: var(--black);
+            border: 2px solid var(--red);
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .lava-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--red), var(--yellow));
+            transition: width 1s ease;
+            box-shadow: 0 0 10px rgba(220, 20, 60, 0.3);
+        }
+
+        .warning {
+            background: rgba(220, 20, 60, 0.3);
+            border-left: 5px solid var(--red);
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .emoji {
+            display: inline-block;
+            font-size: 1.5em;
+            margin: 0 5px;
+        }
+
+        .emoji-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .emoji-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .emoji-shake {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        .emoji-spin {
+            animation: spin 4s linear infinite;
+        }
+
+        .emoji-bounce {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .scene-icon {
+            font-size: 3rem;
+            margin: 20px 0;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .scene {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .scene-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated lava glow background -->
+    <div id="lava-glow" style="position: fixed; bottom: -20%; left: 0; width: 100%; height: 80%; background: radial-gradient(ellipse 800px 600px at 50% 100%, rgba(220, 20, 60, 0.4) 0%, rgba(255, 69, 0, 0.25) 20%, rgba(255, 140, 0, 0.15) 40%, transparent 70%); z-index: -2; pointer-events: none;"></div>
+    
+    <style>
+        #lava-glow {
+            animation: lavaGlow 6s ease-in-out infinite;
+        }
+        
+        @keyframes lavaGlow {
+            0%, 100% { 
+                opacity: 0.5;
+                filter: blur(40px);
+            }
+            50% { 
+                opacity: 0.8;
+                filter: blur(60px);
+            }
+        }
+    </style>
+    
+    <div class="game-container">
+        <div id="title-screen" class="title-screen">
+            <h1>Princess Ruth Keʻelikōlani</h1>
+            <div class="subtitle">He Moʻolelo no Princess Ruth</div>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 30px auto; line-height: 1.8;">
+                <strong style="color: var(--yellow);">ʻAukake (<em>August</em>) 1881.</strong> A river of hot lava has been flowing from Mauna Loa for 9 months. 
+                It's getting closer and closer to the town of Hilo. The lava is now very close!
+                <br><br>
+                <strong style="color: var(--yellow);">You are Princess Ruth.</strong>
+                Your people need your kōkua (<em>help</em>). Can you stop the lava and save the town?
+            </p>
+            <button class="btn-primary" onclick="startGame()">E Hoʻomaka! (<em>START GAME</em>)</button>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div id="stats" class="stats"></div>
+            <div id="lava-indicator" class="lava-indicator">
+                <div id="lava-progress" class="lava-progress" style="width: 50%;"></div>
+            </div>
+            <div id="scene-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let gameState = {
+            mana: 50,
+            respect: 50,
+            lavaDistance: 50,
+            offerings: [],
+            approach: null,
+            companions: [],
+            sceneId: 'start'
+        };
+
+        // Scene definitions
+        const scenes = {
+            start: {
+                title: "Nā Kānaka Need Your Kōkua (<em>The People Need Your Help</em>)",
+                emoji: "🌋",
+                emojiClass: "emoji-shake",
+                text: `A message comes to you. The people in Hilo are pihoihoi (<em>scared</em>)! Hot lava from the lua pele (<em>volcano</em>) has been flowing for ʻeiwa mahina. It's burning trees and getting very close to homes. 
+                
+                The people tried everything. They prayed. They tried to stop it. ʻAʻole.
+                
+                The Hawaiian people remember that you, Princess Ruth, still follow the old ways. You speak ʻōlelo Hawaiʻi. You respect nā akua kahiko (<em>the old gods</em>). You live in a hale pili (<em>grass house</em>), not a fancy palace.
+                
+                They think you can talk to Pele, the akua o ke ahi (<em>fire goddess</em>).`,
+                choices: [
+                    {
+                        text: "⚡ Hele wikiwiki! Go fast! No time to wait.",
+                        action: () => {
+                            gameState.mana += 10;
+                            gameState.lavaDistance -= 5;
+                            gameState.sceneId = 'preparation';
+                        }
+                    },
+                    {
+                        text: "🌺 Hoʻomākaukau pono—get makana and ask the kūpuna.",
+                        action: () => {
+                            gameState.respect += 15;
+                            gameState.lavaDistance += 5;
+                            gameState.sceneId = 'proper_preparation';
+                        }
+                    },
+                    {
+                        text: "👑 ʻAʻole. This is not my pilikia.",
+                        action: () => {
+                            gameState.mana = 20;  // Very low - didn't use spiritual power
+                            gameState.respect = 15;  // Very low - people feel let down
+                            gameState.lavaDistance = 10;  // High danger - lava destroyed town
+                            gameState.sceneId = 'refuse';
+                        }
+                    }
+                ]
+            },
+
+            refuse: {
+                title: "ʻAʻole ʻOe Hele (<em>You Don't Go</em>)",
+                emoji: "❌",
+                emojiClass: "emoji-pulse",
+                text: `You decide not to go. You think they should solve their own pilikia.
+                
+                Days go by. The lava keeps moving. On ʻAukake 16th, it reaches Hilo. Homes are destroyed. People have to leave their town. 
+                
+                Some people understand why you didn't kōkua. But many people are kaumaha. They feel like you let them down when they needed you most.`,
+                ending: true,
+                endingType: 'neutral',
+                endingTitle: 'ʻAʻole ʻOe Kōkua (<em>You Did Not Help</em>)'
+            },
+
+            preparation: {
+                title: "Hele Wikiwiki (<em>Going Fast</em>)",
+                emoji: "🚢",
+                emojiClass: "emoji-float",
+                text: `You get on the next boat to Hilo. Your attendants come with you to kōkua. The huakaʻi feels lōʻihi (<em>long</em>). Every hour, the lava is moving closer.
+                
+                You get to Hilo on ʻAukake 8th. The town is pihoihoi (<em>scared</em>). You can see the ʻulaʻula glow from the lava. Smoke is in the air. People run to see you when you arrive.
+                
+                But wait—you came so wikiwiki (<em>fast</em>), you forgot to bring makana! You'll need to find things in Hilo to give to Pele.`,
+                choices: [
+                    {
+                        text: "🍾 Get fancy things from the store—brandy and red silk.",
+                        action: () => {
+                            gameState.offerings.push('brandy', 'silk');
+                            gameState.respect -= 5;
+                            gameState.sceneId = 'approach_choice';
+                        }
+                    },
+                    {
+                        text: "🌿 Ask Hawaiian people what gifts from nature to bring.",
+                        action: () => {
+                            gameState.offerings.push('flowers', 'stones');
+                            gameState.respect += 10;
+                            gameState.lavaDistance += 3;
+                            gameState.sceneId = 'approach_choice';
+                        }
+                    },
+                    {
+                        text: "💎 Give your royal jewelry—gold and jewels.",
+                        action: () => {
+                            gameState.offerings.push('gold');
+                            gameState.respect -= 10;
+                            gameState.sceneId = 'approach_choice';
+                        }
+                    }
+                ]
+            },
+
+            proper_preparation: {
+                title: "Hoʻomākaukau Pono (<em>Getting Ready the Right Way</em>)",
+                emoji: "🌺",
+                emojiClass: "emoji-spin",
+                text: `You spend three days getting ready. You talk to nā kūpuna. You gather makana. This is important—it's not just about stopping lava. It's about showing respect to Pele.
+                
+                You bring:<br>
+                • Red flowers - Pele's punahele<br>
+                • Brandy (she likes it)<br>
+                • Red scarves - her favorite color<br>
+                • Special pōhaku
+                
+                When you get to Hilo on ʻAukake 9th, things look bad. The lava is very close to town. But you are ready. You feel strong.`,
+                choices: [
+                    {
+                        text: "🔥 Go to the lava right away. Show Pele you're brave.",
+                        action: () => {
+                            gameState.mana += 15;
+                            gameState.approach = 'bold';
+                            gameState.sceneId = 'at_the_lava';
+                        }
+                    },
+                    {
+                        text: "🙏 First, bring all the Hawaiian people together to sing and pray.",
+                        action: () => {
+                            gameState.respect += 15;
+                            gameState.companions.push('community');
+                            gameState.approach = 'communal';
+                            gameState.lavaDistance += 5;
+                            gameState.sceneId = 'at_the_lava';
+                        }
+                    }
+                ]
+            },
+
+            approach_choice: {
+                title: "The Night of August 9th",
+                emoji: "🌙",
+                emojiClass: "emoji-float",
+                text: `Your helpers got what they could find. You stand in Hilo. You can feel the ground shake. You see the red glow in the distance. The town is waiting for you.
+                
+                This is it. How will you talk to Pele?`,
+                choices: [
+                    {
+                        text: "👑 Like a princess—strong and powerful.",
+                        action: () => {
+                            gameState.approach = 'royal';
+                            gameState.mana += 10;
+                            gameState.sceneId = 'at_the_lava';
+                        }
+                    },
+                    {
+                        text: "🙇 Very nicely—Pele is more powerful than me.",
+                        action: () => {
+                            gameState.approach = 'humble';
+                            gameState.respect += 15;
+                            gameState.sceneId = 'at_the_lava';
+                        }
+                    },
+                    {
+                        text: "⚖️ Like a trade—I'll give you gifts if you save the town.",
+                        action: () => {
+                            gameState.approach = 'negotiator';
+                            gameState.sceneId = 'at_the_lava';
+                        }
+                    }
+                ]
+            },
+
+            at_the_lava: {
+                title: "Alo a Alo me Pele (<em>Face to Face with Pele</em>)",
+                emoji: "🔥",
+                emojiClass: "emoji-shake",
+                text: `You hele in the dark to where the lava is flowing. It's so wela! The air is wavy. The lava glows—ʻalani, ʻulaʻula, a me melemele—Pele's waihoʻoluʻu.
+                
+                ${gameState.companions.includes('community') ? 
+                    'Behind you, the people are singing. Their voices make you feel strong.' : 
+                    'You stand alone, like an alakaʻi koa—between the people and the pilikia.'}
+                
+                You put down your makana: ${gameState.offerings.join(', ')}. Now it's time to speak.`,
+                choices: [
+                    {
+                        text: "🎵 Sing the old Hawaiian songs your grandparents taught you.",
+                        action: () => {
+                            gameState.sceneId = 'oli_traditional';
+                        }
+                    },
+                    {
+                        text: "💬 Talk to Pele in Hawaiian, from your heart.",
+                        action: () => {
+                            gameState.sceneId = 'speak_plain';
+                        }
+                    },
+                    {
+                        text: "🔥 Tell Pele you're a princess and she has to stop!",
+                        action: () => {
+                            gameState.sceneId = 'command_pele';
+                        }
+                    }
+                ]
+            },
+
+            oli_traditional: {
+                title: "Nā Mele Kahiko (<em>The Old Songs</em>)",
+                emoji: "🎵",
+                emojiClass: "emoji-float",
+                text: `You start singing in the darkness. The old Hawaiian mele come out—mele that are hundreds of years old. You tell Pele she is powerful. You tell her she is nani. You tell her this is her ʻāina. You don't boss her around. You don't beg. You just respect her.
+                
+                "E Pele e, e hoʻi i kou home..." (<em>Pele, please go home...</em>)
+                
+                The night gets darker. You noho by the lava, staying awake all night like you're supposed to. You can feel something changing in the makani, in the honua, in your puʻuwai.`,
+                choices: [
+                    {
+                        text: "🌙 Noho ala—stay awake all night, watching and pule.",
+                        action: () => {
+                            gameState.mana += 5;
+                            gameState.respect += 5;
+                            gameState.sceneId = calculateEnding();
+                        }
+                    },
+                    {
+                        text: "🔥 Add more makana to the fire and continue oli louder.",
+                        action: () => {
+                            gameState.mana += 10;
+                            gameState.respect += 3;
+                            gameState.lavaDistance += 2;
+                            gameState.sceneId = calculateEnding();
+                        }
+                    }
+                ]
+            },
+
+            speak_plain: {
+                title: "Words from the Heart",
+                emoji: "💬",
+                emojiClass: "emoji-pulse",
+                text: `You talk to Pele like a friend. You tell her about the families in Hilo. You tell her about the kids and grandparents. You know she can go wherever she wants—it's her land. But you ask nicely if she could please go a different way.
+                
+                ${gameState.approach === 'humble' ? 
+                    "I'm not telling you what to do. I'm just asking. These are your people too." :
+                    "I'm speaking for the people who can't talk to you. Please help them."}
+                
+                You wait. The lava glows. The night is long.`,
+                choices: [
+                    {
+                        text: "⏳ Wait and watch until morning in quiet meditation.",
+                        action: () => {
+                            gameState.mana += 5;
+                            gameState.respect += 5;
+                            gameState.sceneId = calculateEnding();
+                        }
+                    },
+                    {
+                        text: "🌺 Place your offerings at the lava's edge and tell more stories.",
+                        action: () => {
+                            gameState.respect += 10;
+                            gameState.lavaDistance += 3;
+                            gameState.sceneId = calculateEnding();
+                        }
+                    }
+                ]
+            },
+
+            command_pele: {
+                title: "Being Bossy",
+                emoji: "👑",
+                emojiClass: "emoji-bounce",
+                text: `You stand up tall. You're over six feet tall and very strong. You talk about your royal family—your great-great-grandpa was King Kamehameha! You've always been brave. You never let anyone boss you around.
+                
+                I am Princess Ruth! I'm telling you to STOP!
+                
+                Your words echo over the lava. It gets even hotter. You wonder if this was a bad idea.
+                
+                Pele doesn't like being bossed around, even by a princess.`,
+                choices: [
+                    {
+                        text: "😰 Say you're sorry—you shouldn't have been so bossy.",
+                        action: () => {
+                            gameState.mana -= 20;
+                            gameState.respect += 10;
+                            gameState.sceneId = 'command_failed';
+                        }
+                    },
+                    {
+                        text: "👑 Don't give up. You're a princess! Stay strong.",
+                        action: () => {
+                            gameState.mana += 10;
+                            gameState.respect -= 30;
+                            gameState.sceneId = 'command_disaster';
+                        }
+                    }
+                ]
+            },
+
+            command_failed: {
+                title: "Saying Sorry",
+                emoji: "🙏",
+                emojiClass: "emoji-float",
+                text: `You quickly change. You bow down low. You show respect. You were wrong to be bossy—Pele is way more powerful than any princess.
+                
+                You start over, this time the right way. You tell her you're sorry for being rude. It's hard to admit you were wrong, but it's the right thing to do.
+                
+                The heat feels a little less hot. Maybe she forgives you.`,
+                choices: [
+                    {
+                        text: "🙏 Sing a sorry song with lots of respect.",
+                        action: () => {
+                            gameState.sceneId = calculateEnding();
+                        }
+                    }
+                ]
+            },
+
+            command_disaster: {
+                title: "Pele's Answer",
+                emoji: "💥",
+                emojiClass: "emoji-shake",
+                text: `You don't back down. You stay strong, a princess against a goddess. Nothing happens for a moment.
+                
+                Then the lava starts moving faster! The flow that was going slow suddenly speeds up. It gets so hot you have to run away. By morning, the lava reaches the edge of Hilo.
+                
+                Some buildings burn. Families lose their homes. The town survives, but just barely. People remember this as the night Princess Ruth tried to boss Pele around and it didn't work.
+                
+                Being too proud doesn't work against the fire goddess.`,
+                ending: true,
+                endingType: 'proud',
+                endingTitle: 'Too Proud',
+                finalStats: { mana: 30, respect: 25, lavaDistance: 15 }  // Low mana, very low respect, very high danger
+            }
+        };
+
+        function calculateEnding() {
+            // Calculate ending based on accumulated choices
+            const score = gameState.mana + gameState.respect - (gameState.lavaDistance / 2);
+            
+            // Check for best ending
+            if (gameState.respect >= 60 && gameState.offerings.includes('flowers') && 
+                (gameState.approach === 'humble' || gameState.approach === 'communal')) {
+                return 'perfect_ending';
+            }
+            
+            // Good ending
+            if (score >= 60 && gameState.respect >= 40) {
+                return 'good_ending';
+            }
+            
+            // Mixed ending
+            if (score >= 40) {
+                return 'mixed_ending';
+            }
+            
+            // Failure
+            return 'failure_ending';
+        }
+
+        // Define endings
+        scenes.perfect_ending = {
+            title: "Ka Lā Maikaʻi Loa! (<em>The Best Day Ever!</em>)",
+            emoji: "⭐",
+            emojiClass: "emoji-spin",
+            text: `You stay up all night, wrapped in the dark and the wela of Pele's fire. You feel the mana of the ʻāina, the pule of the people, and how important the kahiko ways are.
+            
+            When the sun comes up on ʻAukake 10th, 1881, you see it: the lava stopped! Not just slow—completely stopped. The lava that flowed for 280 days is standing still, less than a mile from Hilo Bay.
+            
+            The kānaka Hawaiʻi are so happy! They knew it! They knew the kahiko ways still work. You didn't boss Pele around—you talked to her with haʻahaʻa, like ʻohana.
+            
+            Some people say it was pule. But everyone who was there knows the truth. Princess Ruth saved Hilo by remembering who she was and honoring the kahiko ways.
+            
+            Your name will be remembered forever—not just as a princess, but as someone who showed that Hawaiian spiritual ways are real and mana.`,
+            ending: true,
+            endingType: 'perfect',
+            endingTitle: 'You Saved Hilo! Ua Hoʻōla ʻOe iā Hilo!',
+            finalStats: { mana: 90, respect: 90, lavaDistance: 95 }  // High mana, high respect, very low danger
+        };
+
+        scenes.good_ending = {
+            title: "Pele Hiamoe (<em>Pele Rests</em>)",
+            emoji: "✨",
+            emojiClass: "emoji-float",
+            text: `You wait all night. When kakahiaka comes, you see the lava has slowed down a lot. By the awakea, it stops moving forward. Hilo is safe!
+            
+            Some people say you helped. Some say it was pule. Some say it was just pomaikai. But the kānaka Hawaiʻi know what happened. They saw you go to the lava with haʻahaʻa and pono makana and the kahiko ways.
+            
+            Hilo is saved. One hale was lost, but the town is maikaʻi. Your kānaka are safe.
+            
+            The moʻolelo spreads. Princess Ruth, who never stopped being Hawaiian, who never stopped speaking ʻŌlelo Hawaiʻi, who never stopped honoring nā akua kahiko (<em>the old gods</em>)—she was the one who stood between the fire and the people.`,
+            ending: true,
+            endingType: 'good',
+            endingTitle: 'Ua Kōkua ʻOe iā Hilo! (<em>You Helped Hilo!</em>)',
+            finalStats: { mana: 75, respect: 80, lavaDistance: 85 }  // Good mana, good respect, low danger
+        };
+
+        scenes.mixed_ending = {
+            title: "Sort of Worked",
+            emoji: "🌓",
+            emojiClass: "emoji-pulse",
+            text: `The lava slows down, but doesn't completely stop. It keeps creeping forward, but much slower. Over the next few days, it slowly stops, right at the edge of town.
+            
+            Did you help? Was it natural? Was it luck? Nobody knows for sure.
+            
+            Some people say prayers saved the town. But the Hawaiian people saw you there. They saw you respect the traditions. Even if Pele didn't stop right away, you showed that someone still remembers the old ways and is brave enough to go to the goddess.
+            
+            Hilo survives, but a few buildings are lost. At least you tried, and you reminded everyone that Hawaiian traditions are important.`,
+            ending: true,
+            endingType: 'mixed',
+            endingTitle: 'You Tried Your Best',
+            finalStats: { mana: 50, respect: 60, lavaDistance: 55 }  // Moderate mana, moderate respect, moderate danger
+        };
+
+        scenes.failure_ending = {
+            title: "It Didn't Work",
+            emoji: "💔",
+            emojiClass: "emoji-shake",
+            text: `Even though you tried, the lava keeps moving. Maybe the gifts weren't right. Maybe you did it wrong. Maybe Pele already decided and nothing could change her mind.
+            
+            By August 11th, the lava reaches the edge of Hilo. Homes burn. Families have to leave. The emergency plans start—barriers, shelters, lots of chaos.
+            
+            Some people say God saved the town from being completely destroyed. Your try is quietly forgotten.
+            
+            But some Hawaiian people remember. They saw you try. They saw you honor the old ways when everyone else forgot them. Even when things don't work, there is honor in remembering who you are.`,
+            ending: true,
+            endingType: 'bad',
+            endingTitle: 'The Fire Kept Going',
+            finalStats: { mana: 40, respect: 45, lavaDistance: 20 }  // Low mana, low respect, high danger
+        };
+
+        // ═══════════════════════════════════════════
+        // AUDIO SYSTEM
+        // ═══════════════════════════════════════════
+        let audioCtx = null;
+        let audioStarted = false;
+
+        function initAudio() {
+            if (audioStarted) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            audioStarted = true;
+            startAmbient();
+        }
+
+        function startAmbient() {
+            // Noise buffer for rumble
+            const bufferSize = audioCtx.sampleRate * 2;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            noise.loop = true;
+
+            const lowpass = audioCtx.createBiquadFilter();
+            lowpass.type = 'lowpass';
+            lowpass.frequency.value = 80;
+            lowpass.Q.value = 2;
+
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.value = 0.08;
+
+            // Slow LFO to pulse the rumble
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.value = 0.15;
+            lfoGain.gain.value = 0.04;
+            lfo.connect(lfoGain);
+            lfo.start();
+            lfoGain.connect(gainNode.gain);
+
+            noise.connect(lowpass);
+            lowpass.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            noise.start();
+
+            // Deep drone underneath
+            const drone = audioCtx.createOscillator();
+            drone.type = 'sine';
+            drone.frequency.value = 42;
+            const droneGain = audioCtx.createGain();
+            droneGain.gain.value = 0.06;
+            drone.connect(droneGain);
+            droneGain.connect(audioCtx.destination);
+            drone.start();
+        }
+
+        function playChoiceTone(positive = true) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'triangle';
+            if (positive) {
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(180, now + 0.15);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                osc.start(now); osc.stop(now + 0.4);
+            } else {
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                osc.start(now); osc.stop(now + 0.5);
+            }
+        }
+
+        function playTransition() {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            // Pentatonic rising figure: A C# E
+            [220, 277, 330].forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                const t = now + i * 0.12;
+                gain.gain.setValueAtTime(0, t);
+                gain.gain.linearRampToValueAtTime(0.12, t + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+                osc.start(t); osc.stop(t + 0.5);
+            });
+        }
+
+        function playEndingSound(type) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            const configs = {
+                // 1. Perfect — full pentatonic rise, bright and triumphant
+                perfect: {
+                    notes: [220, 293, 370, 440, 550, 660],
+                    type: 'sine', spacing: 0.1, volume: 0.14, duration: 3.0
+                },
+                // 2. Good — warm four-note chord, resolved and hopeful
+                good: {
+                    notes: [220, 277, 330, 440],
+                    type: 'sine', spacing: 0.1, volume: 0.13, duration: 2.4
+                },
+                // 3. Mixed — three-note cluster that rises but doesn't resolve
+                mixed: {
+                    notes: [220, 261, 311],
+                    type: 'sine', spacing: 0.15, volume: 0.10, duration: 2.0
+                },
+                // 4. Failure — slow descending minor, somber but not harsh
+                bad: {
+                    notes: [196, 165, 139, 110],
+                    type: 'sine', spacing: 0.25, volume: 0.11, duration: 2.2
+                },
+                // 5. Too Proud — sharp descending pulse, abrupt and jarring
+                proud: {
+                    notes: [311, 233, 155, 100],
+                    type: 'triangle', spacing: 0.18, volume: 0.15, duration: 1.5
+                },
+                // 6. Neutral (refused to go) — heavy descending toll, like a door closing forever
+                neutral: {
+                    notes: [130, 110, 87, 65],
+                    type: 'sine', spacing: 0.5, volume: 0.16, duration: 4.0
+                }
+            };
+
+            const cfg = configs[type] || configs.bad;
+
+            cfg.notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = cfg.type;
+                osc.frequency.value = freq;
+                const t = now + i * cfg.spacing;
+                gain.gain.setValueAtTime(0, t);
+                gain.gain.linearRampToValueAtTime(cfg.volume, t + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + cfg.duration);
+                osc.start(t);
+                osc.stop(t + cfg.duration);
+            });
+
+            // Extra rumble layer for the refused ending — deep and ominous
+            if (type === 'neutral') {
+                const rumble = audioCtx.createOscillator();
+                const rumbleGain = audioCtx.createGain();
+                rumble.connect(rumbleGain);
+                rumbleGain.connect(audioCtx.destination);
+                rumble.type = 'sawtooth';
+                rumble.frequency.value = 40;
+                rumbleGain.gain.setValueAtTime(0, now);
+                rumbleGain.gain.linearRampToValueAtTime(0.12, now + 0.3);
+                rumbleGain.gain.linearRampToValueAtTime(0.08, now + 1.5);
+                rumbleGain.gain.exponentialRampToValueAtTime(0.001, now + 5.0);
+                rumble.start(now);
+                rumble.stop(now + 5.0);
+            }
+        }
+
+        // ═══════════════════════════════════════════
+        // GAME FUNCTIONS
+        // ═══════════════════════════════════════════
+        function startGame() {
+            initAudio();
+            document.getElementById('title-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            updateStats();
+            showScene('start');
+        }
+
+        function updateStats() {
+            const statsDiv = document.getElementById('stats');
+            
+            // Convert numeric values to qualitative levels
+            function getLevel(value, inverted = false) {
+                if (inverted) {
+                    // For danger - higher numbers mean lower danger
+                    if (value >= 70) return { text: 'LOW', class: 'low' };
+                    if (value >= 50) return { text: 'MODERATE', class: 'moderate' };
+                    if (value >= 30) return { text: 'HIGH', class: 'high' };
+                    return { text: 'CRITICAL', class: 'critical' };
+                } else {
+                    // For mana and respect
+                    if (value >= 70) return { text: 'HIGH', class: 'high' };
+                    if (value >= 50) return { text: 'MODERATE', class: 'moderate' };
+                    if (value >= 30) return { text: 'LOW', class: 'low' };
+                    return { text: 'VERY LOW', class: 'very-low' };
+                }
+            }
+            
+            const manaLevel = getLevel(gameState.mana);
+            const respectLevel = getLevel(gameState.respect);
+            const dangerLevel = getLevel(gameState.lavaDistance, true);
+            
+            // Calculate bar widths (as percentages)
+            const manaWidth = Math.min(100, Math.max(0, gameState.mana));
+            const respectWidth = Math.min(100, Math.max(0, gameState.respect));
+            const dangerWidth = Math.min(100, Math.max(0, 100 - gameState.lavaDistance));
+            
+            statsDiv.innerHTML = `
+                <div class="stat">
+                    <div class="stat-label">MANA</div>
+                    <div class="stat-value">${manaLevel.text}</div>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar mana" style="width: ${manaWidth}%"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">RESPECT</div>
+                    <div class="stat-value">${respectLevel.text}</div>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar respect" style="width: ${respectWidth}%"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">DANGER</div>
+                    <div class="stat-value">${dangerLevel.text}</div>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar danger" style="width: ${dangerWidth}%"></div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('lava-progress').style.width = gameState.lavaDistance + '%';
+        }
+
+        function showScene(sceneId) {
+            const scene = scenes[sceneId];
+            if (!scene) return;
+
+            // Apply final stats if this is an ending
+            if (scene.ending) {
+                if (scene.finalStats) {
+                    gameState.mana = scene.finalStats.mana;
+                    gameState.respect = scene.finalStats.respect;
+                    gameState.lavaDistance = scene.finalStats.lavaDistance;
+                    updateStats();
+                }
+                playEndingSound(scene.endingType);
+            } else {
+                playTransition();
+            }
+
+            const container = document.getElementById('scene-container');
+            container.innerHTML = '';
+
+            const sceneDiv = document.createElement('div');
+            sceneDiv.className = 'scene';
+
+            let html = '';
+            
+            if (scene.emoji) {
+                html += `<div class="scene-icon"><span class="emoji ${scene.emojiClass || ''}">${scene.emoji}</span></div>`;
+            }
+            
+            html += `
+                <h2 class="scene-title">${scene.title}</h2>
+                <div class="scene-text">${scene.text}</div>
+            `;
+
+            if (scene.ending) {
+                html += `
+                    <div class="ending">
+                        <div class="ending-title">${scene.endingTitle}</div>
+                        <div class="ending-text">
+                            <p style="margin-top: 20px;">The game is over. The choices you made decided what happened.</p>
+                        </div>
+                        <button class="btn-primary" onclick="location.reload()">Play Again</button>
+                    </div>
+                `;
+            } else if (scene.choices) {
+                html += '<div class="choices">';
+                scene.choices.forEach((choice, index) => {
+                    html += `
+                        <button class="choice" onclick="makeChoice(${index}, '${sceneId}')">
+                            <span class="choice-icon">▸</span>${choice.text}
+                        </button>
+                    `;
+                });
+                html += '</div>';
+            }
+
+            sceneDiv.innerHTML = html;
+            container.appendChild(sceneDiv);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function makeChoice(choiceIndex, sceneId) {
+            const scene = scenes[sceneId];
+            const choice = scene.choices[choiceIndex];
+
+            // Play a tone based on whether this choice helps or hurts
+            const prevMana = gameState.mana;
+            const prevRespect = gameState.respect;
+            choice.action();
+            const delta = (gameState.mana - prevMana) + (gameState.respect - prevRespect);
+            playChoiceTone(delta >= 0);
+
+            updateStats();
+            showScene(gameState.sceneId);
+        }
+    </script>
+</body>
+</html>
